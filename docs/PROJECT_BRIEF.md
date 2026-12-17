@@ -188,6 +188,10 @@ Visual Constraint: To support users with color blindness, colors must always be 
 Device-Specific Button Behavior: 
 The same unified button layout must be maintained across all supported device types. Button functions must adapt to the capabilities and requirements of the selected device. The developer must identify and address any technical limitations that could prevent this goal.
 
+* **Dual-Role Login Screen (Subsequent Launches):** When authentication is required on subsequent app launches (Level 2 Protected Access), the login display must present a clear, two-option role selector—**User PIN** (highlighted in Blue as the default active focus for effortless elderly access) and **Admin PIN** (for immediate technician/guardian access or forgotten User PIN recovery)—using the inline numeric keypad in the lower deck.
+
+
+
 Development Approach
 
 Please use your professional skills, experience, and creativity to complete the entire Loca Nova application, following the concept and principles described above.
