@@ -9,6 +9,11 @@ Platform Independence: The application must not depend on a specific router, net
 
 Protocol-Agnostic Core: The Core must remain lightweight and protocol-agnostic. New compatible devices and communication methods should be integrated through independent drivers without requiring changes to the existing Core wherever possible. The Core may be improved when technically necessary.
 
+* **Asynchronous Telemetry & Event Streams:** Beyond simple request-response commands (e.g., turning a lamp on/off), the Core and Communication Manager must support asynchronous, real-time event streams (Pub/Sub) so future complex devices (e.g., drones, sensors, robotics) can push continuous telemetry updates to the UI without blocking execution.
+* **Per-Device Timeouts & Priority Interrupts:** Command timeouts must be configurable per device inside its declarative JSON profile rather than hardcoded globally. Additionally, the Core must support high-priority interrupt/abort commands capable of bypassing standard command queues for safety-critical stops.
+* **Versioned Local Storage & Migration:** Persisted user preferences, device registries, and state files must include storage schema versioning with graceful fallback/migration to prevent crashes or data loss when upgrading to newer versions.
+
+
 Functional Expectations: The application should support device discovery, connection, control, and status reporting wherever the device and its communication method permit these functions.
 
 Architectural Scope: Universal compatibility is an architectural goal, not a claim that every device can be controlled automatically. Each device must have a compatible communication method, a suitable driver, and any required authorization.
