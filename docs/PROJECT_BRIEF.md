@@ -192,10 +192,10 @@ The same unified button layout must be maintained across all supported device ty
 
 
 * **Branding & Visual Anchor (`LOCA - NOVA`):** Display the high-contrast, large-typography **LOCA - NOVA** title prominently on the launch screen, the Dual-Role Login screen, the Lock/Exit screen, and as a persistent top header in the Main Menu so elderly users always have clear visual confirmation of where they are.
-* **Explicit Lock / Exit & Auto-Lock Session Guard:**
-  * Include a clear **`Lock / Exit`** action at the bottom of the Main Menu (`Devices`, `Drivers`, `Settings`, `Security`, `Lock / Exit`).
-  * Selecting `Lock / Exit` immediately clears the active session state in the Core and transitions directly to the **LOCA - NOVA** Dual-Role Login screen (`User PIN` / `Admin PIN`), preventing accidental lingering Admin access.
-  * Additionally, an active **Admin PIN** session must automatically lock and revert to the Dual-Role Login screen after 5 minutes of inactivity.
+
+* **Explicit Session Lock, Auto-Lock & Clean App Exit:**
+  * **Lock Session (`Lock`):** Available in the Main Menu (`Devices`, `Drivers`, `Settings`, `Security`, `Lock`, `Exit App`). Selecting `Lock` immediately clears the active user/admin session in the Core and transitions directly to the **LOCA - NOVA** Dual-Role Login screen (`User PIN` / `Admin PIN`). Additionally, an active **Admin PIN** session must automatically lock and revert to the Dual-Role Login screen after 5 minutes of inactivity.
+  * **Clean App Exit (`Exit App` & Root `BACK` Guard):** Selecting `Exit App` (or pressing `BACK` from the top-level screen) must display a high-contrast confirmation prompt (**"Exit LOCA - NOVA?"**) with a Green **`✓ YES`** button (which cleanly clears active session memory and terminates the UI activity) and a Red **`✕ NO`** button (which cancels and keeps the app open), preventing accidental closures by elderly users.
 
 
 
