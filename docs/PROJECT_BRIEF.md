@@ -66,6 +66,13 @@ The developer must review all technical requirements and consider whether the pr
 If any existing instructions or technical requirements limit universal compatibility, restrict future expansion, or prevent the intended functionality, the developer must identify these limitations and propose suitable technical solutions.
 The developer must prioritize universal compatibility, flexibility, modularity, reliability, and future expansion when making technical decisions, rather than following any instruction that may conflict with the project's overall goal.
 
+ Core Architectural Rules (Non-Negotiable)
+ **Protocol-Agnostic Core:** The Core runs locally on the device and must have zero knowledge of hardware brands or communication protocols (Wi-Fi, BLE, Zigbee, etc.). All Core-to-UI communication uses standardized, validated JSON payloads.
+**Strict Module Isolation:** Each device driver and its declarative JSON profile must reside in its own isolated folder, communicating exclusively via a unified Core interface. Disabling or removing a driver (e.g., the Lamp driver) must never crash the application.
+
+
+ **Zero Direct Cross-Module Dependencies:** Modules (Display, Input Deck, Core, Communication Manager, and individual Drivers) must never import or call each other's internal classes directly. All cross-module interaction must occur strictly through standardized, versioned JSON messages and an event bus/interface contract, ensuring any single module can be replaced, upgraded, or ported to another OS independently.
+
 3. User Interaction Scenario
 
 Application Startup, Login, and Security Management
