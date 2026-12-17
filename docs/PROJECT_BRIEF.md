@@ -71,6 +71,10 @@ The developer must prioritize universal compatibility, flexibility, modularity, 
  
  **Protocol-Agnostic Core:** The Core runs locally on the device and must have zero knowledge of hardware brands or communication protocols (Wi-Fi, BLE, Zigbee, etc.). All Core-to-UI communication uses standardized, validated JSON payloads.
 **Strict Module Isolation:** Each device driver and its declarative JSON profile must reside in its own isolated folder, communicating exclusively via a unified Core interface. Disabling or removing a driver (e.g., the Lamp driver) must never crash the application.
+* **Hybrid Driver Rollback (Automatic Crash Fallback + Explicit Screen Choice):**
+  * **Automatic Crash Recovery:** If a newly updated driver causes a startup crash or fatal exception, the `DeviceDriverManager` must automatically revert to the **Last Known Good** driver version without blocking the elderly user, displaying a clear status notice.
+  * **On-Screen Choice & Admin Switch:** On non-fatal driver errors (e.g., repeated command timeouts), the error screen must offer a clear choice between **`RETRY`** and **`USE PREVIOUS DRIVER`** (Admin-PIN protected), alongside manual version switching inside the `Drivers` menu.
+
 
 
  **Zero Direct Cross-Module Dependencies:** Modules (Display, Input Deck, Core, Communication Manager, and individual Drivers) must never import or call each other's internal classes directly. All cross-module interaction must occur strictly through standardized, versioned JSON messages and an event bus/interface contract, ensuring any single module can be replaced, upgraded, or ported to another OS independently.
