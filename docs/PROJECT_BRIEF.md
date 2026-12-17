@@ -214,17 +214,20 @@ Please use familiar and consistent interface elements and navigation patterns th
 Feel free to use your professional judgment to improve the design and functionality while keeping the application consistent with the original concept.
 Please keep in mind that some instructions may contain mistakes or inconsistencies, and correct them in the code where necessary.
 
-6. Main Menu Structure and Device Control
- 
-- Devices: Lists all available registered and connected equipment.
-Version 1 Scope: Lamp is the primary test device. Selecting Devices → Lamp → OK opens the capability-driven Device Control UI, configured via the device's versioned JSON profile. The UI dynamically renders the active state (e.g., ON/OFF) and maps the PLAY/PAUSE button to the profile's primary toggle capability.
-Pressing PLAY/PAUSE sends the state-change command and shows a pending state until the driver returns actual hardware confirmation (success, failure, or timeout). The UI never assumes immediate success.
 
-- Drivers: Displays the active driver name, version, and operational status.
 
-- Settings: Provides global application settings, configuration profiles, and language localization preferences.
 
-- Security: Allows the user to change authentication levels (Level 1 or Level 2) and manage application and administrator PIN credentials. **Settings (Admin-PIN Protected Sub-Menu):** Includes global configuration, localization, Offline/Hybrid mode toggle, and a built-in, active **Diagnostics & Crash Log** screen that continuously records sanitized system/driver errors locally and provides on-screen viewing, `Copy/Export Log`, and `Clear Log` actions out of the box in v1.0.
+
+6.  Main Menu Structure (Role-Aware)
+
+* **Role-Based Access Control:** When logged in with **Admin PIN**, all menu items are immediately accessible. When logged in with **User PIN**, administrative sections (`Drivers`, `Settings`, `Security`, and adding/removing devices) remain locked and prompt for the **Admin PIN** if selected, protecting elderly users from accidental configuration changes.
+1. **Devices:** Lists registered devices from the Device Registry (`Devices -> Lamp -> OK` opens the capability-driven Device Control UI), plus an Admin-PIN-protected **`+ Add New Device`** option to pair new hardware or import declarative profiles.
+2. **Drivers (Admin-PIN Protected):** Displays active driver names, versions, and operational statuses.
+3. **Settings (Admin-PIN Protected):** Includes global configuration, localization, Offline/Hybrid mode toggle, and a built-in, active **Diagnostics & Crash Log** screen that continuously records sanitized system/driver errors locally and provides on-screen viewing, `Copy/Export Log`, and `Clear Log` actions out of the box in v1.0.
+4. **Security (Admin-PIN Protected):** Manage authentication levels (Level 1 / Level 2), change User/Admin PIN credentials, or trigger the **"Revoke All Sessions & Lock Local"** emergency takeover action.
+5. **Lock:** Immediately clears the active session in the Core and transitions directly to the **LOCA - NOVA** Dual-Role Login screen (`User PIN` / `Admin PIN`).
+6. **Exit App:** Displays a high-contrast **"Exit LOCA - NOVA?"** confirmation prompt (Green **`✓ YES`** / Red **`✕ NO`**) before cleanly closing the application.
+
 
   
 
