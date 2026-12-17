@@ -228,7 +228,7 @@ Please keep in mind that some instructions may contain mistakes or inconsistenci
 
 
 
-6.  Main Menu Structure (Role-Aware)
+** 6.  Main Menu Structure (Role-Aware)
 
 * **Role-Based Access Control:** When logged in with **Admin PIN**, all menu items are immediately accessible. When logged in with **User PIN**, administrative sections (`Drivers`, `Settings`, `Security`, and adding/removing devices) remain locked and prompt for the **Admin PIN** if selected, protecting elderly users from accidental configuration changes.
 1. **Devices:** Lists registered devices from the Device Registry (`Devices -> Lamp -> OK` opens the capability-driven Device Control UI), plus an Admin-PIN-protected **`+ Add New Device`** option to pair new hardware or import declarative profiles.
