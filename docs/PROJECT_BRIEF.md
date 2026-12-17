@@ -224,7 +224,9 @@ Pressing PLAY/PAUSE sends the state-change command and shows a pending state unt
 
 - Settings: Provides global application settings, configuration profiles, and language localization preferences.
 
-- Security: Allows the user to change authentication levels (Level 1 or Level 2) and manage application and administrator PIN credentials.
+- Security: Allows the user to change authentication levels (Level 1 or Level 2) and manage application and administrator PIN credentials. **Settings (Admin-PIN Protected Sub-Menu):** Includes global configuration, localization, Offline/Hybrid mode toggle, and a built-in, active **Diagnostics & Crash Log** screen that continuously records sanitized system/driver errors locally and provides on-screen viewing, `Copy/Export Log`, and `Clear Log` actions out of the box in v1.0.
+
+  
 
 7. Network and Connectivity Compatibility
 
