@@ -67,6 +67,8 @@ If any existing instructions or technical requirements limit universal compatibi
 The developer must prioritize universal compatibility, flexibility, modularity, reliability, and future expansion when making technical decisions, rather than following any instruction that may conflict with the project's overall goal.
 
  Core Architectural Rules (Non-Negotiable)
+
+ 
  **Protocol-Agnostic Core:** The Core runs locally on the device and must have zero knowledge of hardware brands or communication protocols (Wi-Fi, BLE, Zigbee, etc.). All Core-to-UI communication uses standardized, validated JSON payloads.
 **Strict Module Isolation:** Each device driver and its declarative JSON profile must reside in its own isolated folder, communicating exclusively via a unified Core interface. Disabling or removing a driver (e.g., the Lamp driver) must never crash the application.
 
