@@ -68,12 +68,16 @@ The developer must prioritize universal compatibility, flexibility, modularity, 
 
  Core Architectural Rules (Non-Negotiable)
 
- 
  **Protocol-Agnostic Core:** The Core runs locally on the device and must have zero knowledge of hardware brands or communication protocols (Wi-Fi, BLE, Zigbee, etc.). All Core-to-UI communication uses standardized, validated JSON payloads.
 **Strict Module Isolation:** Each device driver and its declarative JSON profile must reside in its own isolated folder, communicating exclusively via a unified Core interface. Disabling or removing a driver (e.g., the Lamp driver) must never crash the application.
 * **Hybrid Driver Rollback (Automatic Crash Fallback + Explicit Screen Choice):**
   * **Automatic Crash Recovery:** If a newly updated driver causes a startup crash or fatal exception, the `DeviceDriverManager` must automatically revert to the **Last Known Good** driver version without blocking the elderly user, displaying a clear status notice.
   * **On-Screen Choice & Admin Switch:** On non-fatal driver errors (e.g., repeated command timeouts), the error screen must offer a clear choice between **`RETRY`** and **`USE PREVIOUS DRIVER`** (Admin-PIN protected), alongside manual version switching inside the `Drivers` menu.
+ 
+    
+* **Non-Blocking Asynchronous Execution & Lifecycle Safety:**
+  * All hardware I/O (BLE, Wi-Fi, file storage) must run strictly on background threads (Kotlin Coroutines) and never block the UI thread, preventing "Application Not Responding" (ANR) freezes.
+  * Lock the UI to **Portrait orientation** for elderly visual stability, bind telemetry listeners strictly to the UI lifecycle to prevent memory leaks, and preserve active UI state across configuration changes via ViewModels.
 
 
 
@@ -228,7 +232,7 @@ Please keep in mind that some instructions may contain mistakes or inconsistenci
 
 
 
-** 6.  Main Menu Structure (Role-Aware)
+**6.  Main Menu Structure (Role-Aware)
 
 * **Role-Based Access Control:** When logged in with **Admin PIN**, all menu items are immediately accessible. When logged in with **User PIN**, administrative sections (`Drivers`, `Settings`, `Security`, and adding/removing devices) remain locked and prompt for the **Admin PIN** if selected, protecting elderly users from accidental configuration changes.
 1. **Devices:** Lists registered devices from the Device Registry (`Devices -> Lamp -> OK` opens the capability-driven Device Control UI), plus an Admin-PIN-protected **`+ Add New Device`** option to pair new hardware or import declarative profiles.
