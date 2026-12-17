@@ -191,6 +191,13 @@ The same unified button layout must be maintained across all supported device ty
 * **Dual-Role Login Screen (Subsequent Launches):** When authentication is required on subsequent app launches (Level 2 Protected Access), the login display must present a clear, two-option role selector—**User PIN** (highlighted in Blue as the default active focus for effortless elderly access) and **Admin PIN** (for immediate technician/guardian access or forgotten User PIN recovery)—using the inline numeric keypad in the lower deck.
 
 
+* **Branding & Visual Anchor (`LOCA - NOVA`):** Display the high-contrast, large-typography **LOCA - NOVA** title prominently on the launch screen, the Dual-Role Login screen, the Lock/Exit screen, and as a persistent top header in the Main Menu so elderly users always have clear visual confirmation of where they are.
+* **Explicit Lock / Exit & Auto-Lock Session Guard:**
+  * Include a clear **`Lock / Exit`** action at the bottom of the Main Menu (`Devices`, `Drivers`, `Settings`, `Security`, `Lock / Exit`).
+  * Selecting `Lock / Exit` immediately clears the active session state in the Core and transitions directly to the **LOCA - NOVA** Dual-Role Login screen (`User PIN` / `Admin PIN`), preventing accidental lingering Admin access.
+  * Additionally, an active **Admin PIN** session must automatically lock and revert to the Dual-Role Login screen after 5 minutes of inactivity.
+
+
 
 Development Approach
 
