@@ -156,6 +156,9 @@ The Communication Manager and Device Driver Manager must operate as separate com
 
 Strict Separation of Display and Input Deck (Modular Controls):** The upper status/display screen and the lower control deck (buttons/keypad) must be implemented as completely decoupled, independent UI components communicating strictly through standardized UI events. The lower input deck must be hot-swappable so that future versions can introduce specialized control layouts (e.g., joysticks, custom keypads, or multi-axis controls for complex devices like cars or robotics) without modifying the upper display screen or the Core.
 
+* **Input Debouncing (Tremor Protection):** The Lower Input Deck must enforce a configurable button debounce window (default 400ms) to filter out accidental rapid double-taps caused by hand tremors and prevent flooding hardware drivers with duplicate commands.
+znachi tova kade da go sloga
+
 Retro Player Heritage Aesthetic: Use a Main Menu modeled directly after a classic MP3-player split-screen interface layout, scaled and simplified for elderly accessibility. All visual controls must be large, highly legible, and intuitive.
 
 Unified Button Configuration: The application uses one unified physical/virtual button mapping to navigate and control all supported device categories.
@@ -246,6 +249,9 @@ Local Address Independence: Local communication between the application interfac
 Resilient Device Discovery: Device discovery must use methods appropriate to the selected communication technology and device.
 For IP-based local networks, alternatives such as UDP broadcasting or local IP subnet scanning may be used where supported and appropriate.
 The system must not assume that mDNS, UDP broadcasting, IP subnet scanning, or any single discovery method is available for every connection type or platform.
+
+* **Android Hardware Permission & Radio State Guard:** Before executing any Bluetooth or network operation, the `CommunicationManager` must verify that required OS permissions are granted and the hardware radio (e.g., Bluetooth) is enabled. If disabled or denied, the UI must never crash—instead displaying a plain-English prompt with a direct button to enable the radio or grant permission.
+* **OS Process-Death Recovery:** When the app resumes after Android reclaims background memory, the Core must cleanly rehydrate its state from versioned local storage and re-establish active device connections without relying on stale in-memory references
 
 Graceful Degradation: Handle discovery failures, device dropouts, and connection timeouts safely by prompting the user with friendly error alerts and an easily accessible, prominent RETRY option.
 
