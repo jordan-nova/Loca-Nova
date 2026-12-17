@@ -131,6 +131,8 @@ The Communication Manager and Device Driver Manager must operate as separate com
 
 5. UI Layout, Wheel Navigation, and Colors
 
+Strict Separation of Display and Input Deck (Modular Controls):** The upper status/display screen and the lower control deck (buttons/keypad) must be implemented as completely decoupled, independent UI components communicating strictly through standardized UI events. The lower input deck must be hot-swappable so that future versions can introduce specialized control layouts (e.g., joysticks, custom keypads, or multi-axis controls for complex devices like cars or robotics) without modifying the upper display screen or the Core.
+
 Retro Player Heritage Aesthetic: Use a Main Menu modeled directly after a classic MP3-player split-screen interface layout, scaled and simplified for elderly accessibility. All visual controls must be large, highly legible, and intuitive.
 
 Unified Button Configuration: The application uses one unified physical/virtual button mapping to navigate and control all supported device categories.
