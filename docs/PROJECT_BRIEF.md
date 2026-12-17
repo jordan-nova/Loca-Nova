@@ -75,6 +75,11 @@ The developer must prioritize universal compatibility, flexibility, modularity, 
 
  **Zero Direct Cross-Module Dependencies:** Modules (Display, Input Deck, Core, Communication Manager, and individual Drivers) must never import or call each other's internal classes directly. All cross-module interaction must occur strictly through standardized, versioned JSON messages and an event bus/interface contract, ensuring any single module can be replaced, upgraded, or ported to another OS independently.
 
+* **Self-Healing, Crash Recovery & Local Diagnostics:**
+  * **Graceful Crash Recovery (Safe Mode):** If a driver or corrupted state file causes repeated startup crashes, the Core must automatically isolate/disable the faulty driver on the next launch and boot into a stable fallback state with an Admin-PIN-protected recovery option.
+  * **Sanitized Local Diagnostic Logs:** Maintain a rolling, local-only diagnostic error log (strictly scrubbed of all PINs, passwords, keys, and personal data) accessible via an Admin-PIN-protected **Export Diagnostics** option in Settings to simplify troubleshooting and bug fixes.
+
+
 3. User Interaction Scenario
 
 Application Startup, Login, and Security Management
