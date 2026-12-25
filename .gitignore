@@ -1,12 +1,20 @@
+﻿# Local environment and secrets
 .env
+local.properties
+*.keystore
+*.jks
+
+# Gradle, Kotlin, and IDE
+build/
+.gradle/
+.idea/
+
+# Reference Python prototype
 .venv/
 __pycache__/
 *.py[cod]
-.idea/
-build/
-.gradle/
-local.properties
-*.keystore
+
+# Local workflow files (not published to GitHub)
 .clinerules
 docs/cline-prompts.md
 docs/progress.md
