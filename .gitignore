@@ -7,3 +7,8 @@ build/
 .gradle/
 local.properties
 *.keystore
+.clinerules
+docs/cline-prompts.md
+docs/progress.md
+docs/lamp-notes.md
+docs/core-spec.md
